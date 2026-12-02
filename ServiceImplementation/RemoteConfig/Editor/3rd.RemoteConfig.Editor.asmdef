@@ -1,0 +1,21 @@
+{
+    "name": "3rd.RemoteConfig.Editor",
+    "rootNamespace": "",
+    "references": [
+        "3rd.RemoteConfig",
+        "GameFoundation.Editor",
+        "GameFoundation.GameConfigs",
+        "Zenject-Source"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

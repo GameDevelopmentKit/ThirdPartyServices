@@ -1,0 +1,21 @@
+{
+    "name": "3rd.Firebase.Editor",
+    "rootNamespace": "",
+    "references": [
+        "3rd.Firebase",
+        "3rdCore.Analytic",
+        "GameFoundation.Editor",
+        "GameFoundation.GameConfigs"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

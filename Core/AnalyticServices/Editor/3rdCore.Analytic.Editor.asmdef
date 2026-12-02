@@ -4,7 +4,11 @@
     "references": [
         "GameFoundation.Editor",
         "3rdCore.Analytic",
-        "GameFoundation.GameConfigs"
+        "GameFoundation.GameConfigs",
+        "GameFoundation.Utilities",
+        "3rd.Configs.Editor",
+        "Zenject-Source",
+        "Zenject-Signals"
     ],
     "includePlatforms": [
         "Editor"

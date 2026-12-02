@@ -34,7 +34,6 @@ namespace Core.AnalyticServices
     {
         private readonly DeviceInfo         deviceInfo;
         private readonly SignalBus          signalBus;
-        private readonly EventTrackedSignal eventTrackedSignal;
 
         private TaskCompletionSource<bool> started;
 
@@ -45,7 +44,6 @@ namespace Core.AnalyticServices
             this.deviceInfo         = deviceInfo;
             this.signalBus          = signalBus;
             this.UserProperties     = new UserProperties(this);
-            this.eventTrackedSignal = new EventTrackedSignal();
             this.started            = new TaskCompletionSource<bool>();
             //todo need to refactor this
            
@@ -76,9 +74,13 @@ namespace Core.AnalyticServices
         public async void Track(IEvent trackedEvent)
         {
             await this.started.Task;
-            this.eventTrackedSignal.TrackedEvent = trackedEvent;
-            this.eventTrackedSignal.ChangedProps = this.UserProperties.ChangedProps.Count > 0 ? this.UserProperties.ChangedProps.Copy() : null;
-            this.signalBus.Fire(this.eventTrackedSignal);
+            // One signal per event: trackers wait for their SDK to start before reading the signal, so a shared, reused signal object
+            // made every event sent during start-up arrive as the last one (e.g. game_launched was lost and session_started sent 3 times).
+            this.signalBus.Fire(new EventTrackedSignal
+            {
+                TrackedEvent = trackedEvent,
+                ChangedProps = this.UserProperties.ChangedProps.Count > 0 ? this.UserProperties.ChangedProps.Copy() : null,
+            });
 
             this.UserProperties.ChangedProps.Clear();
         }

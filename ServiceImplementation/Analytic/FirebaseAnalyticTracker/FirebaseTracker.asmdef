@@ -3,6 +3,8 @@
     "references": [
         "FirebaseWebGL",
         "3rdCore.Analytic",
+        "3rd.Firebase",
+        "Zenject-Source",
         "Zenject-Signals"
     ],
     "includePlatforms": [],

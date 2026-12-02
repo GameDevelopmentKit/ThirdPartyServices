@@ -18,13 +18,23 @@ namespace ServiceImplementation.FireBaseRemoteConfig
     {
         [Inject] private readonly ILogService logger;
         [Inject] private readonly SignalBus   signalBus;
-        public                    bool        IsConfigFetchedSucceed { get; private set; }
+
+        // The shared Firebase start-up (FirebaseInstaller). Games that do not bind it get the old behaviour: this class starts Firebase itself.
+        [InjectOptional] private readonly ServiceImplementation.FirebaseServices.IFirebaseAppService firebaseApp;
+
+        public bool IsConfigFetchedSucceed { get; private set; }
 
         public void Initialize() { this.InitFirebase(); }
 
         private void InitFirebase()
         {
             this.logger.Log($"onelog: FirebaseRemoteConfig InitFirebase");
+            if (this.firebaseApp != null)
+            {
+                this.InitWithSharedStartUp();
+                return;
+            }
+
             FirebaseApp.CheckAndFixDependenciesAsync().ContinueWith(task =>
             {
                 var dependencyStatus = task.Result;
@@ -39,6 +49,13 @@ namespace ServiceImplementation.FireBaseRemoteConfig
                     this.logger.Error($"Could not resolve all Firebase dependencies: {dependencyStatus}");
                 }
             });
+        }
+
+        private async void InitWithSharedStartUp()
+        {
+            // The shared service logs why Firebase could not start (e.g. no google-services file).
+            if (!await this.firebaseApp.WhenReady()) return;
+            await this.FetchDataAsync();
         }
 
         private Task FetchDataAsync()

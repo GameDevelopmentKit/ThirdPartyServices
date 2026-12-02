@@ -1,0 +1,24 @@
+{
+    "name": "3rd.Firebase",
+    "rootNamespace": "",
+    "references": [
+        "GameFoundation.GameConfigs",
+        "3rdCore.Analytic",
+        "Zenject-Source"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.google.firebase.app",
+            "expression": "",
+            "define": "FIREBASE_APP_EXISTS"
+        }
+    ],
+    "noEngineReferences": false
+}

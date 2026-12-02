@@ -18,9 +18,8 @@ namespace Core.AnalyticServices
         public const  string ByteBrewPackageGitURL = "https://github.com/ByteBrewIO/ByteBrewUnitySDK.git?path=UPMPackage#";
         private const string ByteBrewSymbol        = "BYTEBREW";
 
-        [BoxGroup("ByteBrew")] [LabelText("Enable", SdfIconType.Youtube)] [OnValueChanged("OnChangeByteBrewEnabled")] [SerializeField] private bool isByteBrewEnabled = true;
+        [BoxGroup("ByteBrew")] [LabelText("Enable", SdfIconType.Youtube)] [OnValueChanged("OnChangeByteBrewEnabled")] [SerializeField] private bool isByteBrewEnabled;
 
-        [OnInspectorInit]
         private void OnChangeByteBrewEnabled()
         {
             #if UNITY_EDITOR

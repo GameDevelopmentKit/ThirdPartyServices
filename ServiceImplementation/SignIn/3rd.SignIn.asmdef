@@ -1,0 +1,33 @@
+{
+    "name": "3rd.SignIn",
+    "rootNamespace": "",
+    "references": [
+        "GameFoundation.Auth",
+        "GameFoundation.Account",
+        "UniTask",
+        "Zenject-Source",
+        "Google.Play.Games",
+        "Apple.Core",
+        "Apple.GameKit"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.google.play.games",
+            "expression": "",
+            "define": "GOOGLE_PLAY_GAMES_PLUGIN"
+        },
+        {
+            "name": "com.apple.unityplugin.gamekit",
+            "expression": "",
+            "define": "APPLE_GAMEKIT_PLUGIN"
+        }
+    ],
+    "noEngineReferences": false
+}
