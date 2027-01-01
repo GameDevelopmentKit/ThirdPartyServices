@@ -1,4 +1,5 @@
-﻿#if !FIREBASE_SDK_EXISTS
+﻿// Dùng khi không có bản nào khác: bản mobile cần FIREBASE_SDK_EXISTS, bản web chỉ có trong build WebGL (FirebaseWebGL.asmdef loại Editor ra)
+#if !(FIREBASE_SDK_EXISTS && !UNITY_WEBGL) && !(FIREBASE_WEBGL && UNITY_WEBGL && !UNITY_EDITOR)
 
 namespace ServiceImplementation.FirebaseAnalyticTracker
 {
@@ -18,6 +19,7 @@ namespace ServiceImplementation.FirebaseAnalyticTracker
         public static void LogEvent(string name, string data, string stringValue)   { }
         public static void LogEvent(string name, string data, double doubleValue)   { }
         public static void LogEventPurchase(IapTransactionDidSucceed data)          { }
+        public static void SetAnalyticsCollectionEnabled(bool b)                    { }
     }
 }
 

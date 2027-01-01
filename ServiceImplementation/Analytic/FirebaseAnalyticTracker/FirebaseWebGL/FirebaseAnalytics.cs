@@ -18,17 +18,23 @@ namespace ServiceImplementation.FirebaseAnalyticTracker
 
         public static void LogEvent(string name, string param, string value) => AnalyticsLogEventWeb1(name, param, value);
 
-        public static void LogEvent(string name, string param, int value) => AnalyticsLogEventWeb1(name, param, $"{value}");
+        public static void LogEvent(string name, string param, int value) => LogNumber(name, param, value);
 
-        public static void LogEvent(string name, string param, double value) => AnalyticsLogEventWeb1(name, param, $"{value}");
+        public static void LogEvent(string name, string param, double value) => LogNumber(name, param, value);
 
-        public static void LogEvent(string name, string param, float value) => AnalyticsLogEventWeb1(name, param, $"{value}");
+        public static void LogEvent(string name, string param, float value) => LogNumber(name, param, value);
 
-        public static void LogEvent(string name, string param, long value) => AnalyticsLogEventWeb1(name, param, $"{value}");
+        public static void LogEvent(string name, string param, long value) => LogNumber(name, param, value);
         
         public static void LogEvent(string name, Dictionary<string, object> parameters) => AnalyticsLogEventWeb2(name, JsonConvert.SerializeObject((object)parameters));
 
         public static void LogEventPurchase(IapTransactionDidSucceed data){}
+
+        // Gửi dạng số, gửi dạng chữ thì Google Analytics không tính trung bình được
+        private static void LogNumber(string name, string param, object value) => LogEvent(name, new Dictionary<string, object> { { param, value } });
+
+        // Trên web Firebase tự bật khi trang nạp xong. Muốn tắt thì AllowFireEvents = false, FirebaseAnalyticTracker sẽ không gọi vào đây nữa
+        public static void SetAnalyticsCollectionEnabled(bool b) { }
         
         [DllImport("__Internal")]
         private static extern void AnalyticsSetUserIdWeb(string id);
